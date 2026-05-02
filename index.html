@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sahim Saami — Web Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --border: #222222;
+      --accent: #c8f542;
+      --text: #f0f0f0;
+      --muted: #666;
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-mono); overflow-x: hidden; cursor: none; }
+
+    .cursor { width: 12px; height: 12px; background: var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.1s; mix-blend-mode: difference; }
+    .cursor-ring { width: 36px; height: 36px; border: 1px solid var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transition: all 0.15s; mix-blend-mode: difference; }
+
+    body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9997; opacity: 0.4; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; z-index: 100; border-bottom: 1px solid transparent; transition: border-color 0.3s, background 0.3s; }
+    nav.scrolled { border-color: var(--border); background: rgba(10,10,10,0.9); backdrop-filter: blur(12px); }
+    .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--accent); text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; letter-spacing: 0.05em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 48px 80px; position: relative; overflow: hidden; }
+    .hero-tag { font-size: 12px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 24px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.2s; }
+    .hero-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(56px, 9vw, 120px); line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.7s ease forwards 0.4s; }
+    .hero-title .line2 { color: transparent; -webkit-text-stroke: 1px var(--text); }
+    .hero-title .accent-word { color: var(--accent); }
+    .hero-desc { max-width: 520px; font-size: 15px; line-height: 1.7; color: var(--muted); margin-bottom: 48px; opacity: 0; animation: fadeUp 0.7s ease forwards 0.6s; }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s ease forwards 0.8s; }
+
+    .btn { padding: 14px 28px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.05em; border: none; cursor: none; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+    .btn-primary { background: var(--accent); color: #000; font-weight: 500; }
+    .btn-primary:hover { background: #d9ff55; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 80px 80px; opacity: 0.3; mask-image: radial-gradient(ellipse 60% 60% at 80% 50%, black, transparent); }
+    .hero-status { position: absolute; bottom: 48px; right: 48px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); opacity: 0; animation: fadeUp 0.7s ease forwards 1s; }
+    .status-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    section { padding: 100px 48px; }
+    .section-label { font-size: 11px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin-bottom: 16px; }
+    .section-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(32px, 5vw, 56px); letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 60px; }
+
+    #about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; border-top: 1px solid var(--border); }
+    .about-text p { font-size: 15px; line-height: 1.8; color: var(--muted); margin-bottom: 20px; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .stat-box { background: var(--surface); padding: 32px 28px; border: 1px solid var(--border); transition: border-color 0.2s; }
+    .stat-box:hover { border-color: var(--accent); }
+    .stat-num { font-family: var(--font-display); font-size: 48px; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+    .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; }
+
+    #skills { border-top: 1px solid var(--border); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2px; }
+    .skill-item { background: var(--surface); padding: 24px 28px; border: 1px solid var(--border); display: flex; align-items: center; gap: 12px; font-size: 14px; transition: all 0.2s; position: relative; overflow: hidden; }
+    .skill-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); transform: scaleY(0); transition: transform 0.2s; }
+    .skill-item:hover { border-color: var(--accent); color: var(--accent); }
+    .skill-item:hover::before { transform: scaleY(1); }
+    .skill-icon { font-size: 20px; }
+
+    #projects { border-top: 1px solid var(--border); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2px; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); padding: 40px 36px; transition: all 0.25s; position: relative; overflow: hidden; text-decoration: none; color: inherit; display: block; }
+    .project-card::after { content: '↗'; position: absolute; top: 36px; right: 36px; font-size: 20px; color: var(--muted); transition: all 0.2s; }
+    .project-card:hover { border-color: var(--accent); }
+    .project-card:hover::after { color: var(--accent); transform: translate(3px, -3px); }
+    .project-num { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 20px; }
+    .project-name { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-bottom: 12px; line-height: 1.2; }
+    .project-desc { font-size: 13px; line-height: 1.7; color: var(--muted); margin-bottom: 24px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-size: 11px; padding: 4px 10px; border: 1px solid var(--border); color: var(--muted); letter-spacing: 0.05em; }
+    .tag-accent { border-color: var(--accent); color: var(--accent); }
+
+    #contact { border-top: 1px solid var(--border); text-align: center; }
+    #contact .section-title { margin-bottom: 16px; }
+    .contact-sub { font-size: 15px; color: var(--muted); margin-bottom: 48px; }
+    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 80px; }
+
+    footer { padding: 32px 48px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      #hero { padding: 100px 24px 60px; }
+      section { padding: 60px 24px; }
+      #about { grid-template-columns: 1fr; gap: 48px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+      .hero-status { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">SS.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-grid"></div>
+    <p class="hero-tag">// Available for work · Barcelona → Canada</p>
+    <h1 class="hero-title">
+      Sahim<br>
+      <span class="line2">Saami</span><br>
+      <span class="accent-word">Dev.</span>
+    </h1>
+    <p class="hero-desc">Junior web developer based in Barcelona, building clean and functional web experiences. Open to remote opportunities in Canada.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-status">
+      <span class="status-dot"></span>
+      Open to opportunities
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about-text">
+      <p class="section-label">// About</p>
+      <h2 class="section-title">Building the web,<br>one line at a time.</h2>
+      <p>I'm a <strong>junior web developer</strong> trained through MigraCode Barcelona, with a passion for building clean, functional, and accessible web experiences.</p>
+      <p>Currently based in <strong>Barcelona, Spain</strong>, I'm actively looking for remote opportunities with Canadian companies that value growth and collaboration.</p>
+      <p>When I'm not coding, I'm learning new technologies and working on personal projects to sharpen my skills.</p>
+      <br>
+      <a href="mailto:sahimsaami6@gmail.com" class="btn btn-primary" style="margin-top:8px">sahimsaami6@gmail.com</a>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box reveal"><div class="stat-num">22+</div><div class="stat-label">Repositories on GitHub</div></div>
+      <div class="stat-box reveal"><div class="stat-num">6mo</div><div class="stat-label">Bootcamp Training</div></div>
+      <div class="stat-box reveal"><div class="stat-num">3+</div><div class="stat-label">Technologies</div></div>
+      <div class="stat-box reveal"><div class="stat-num">CA</div><div class="stat-label">Target Market</div></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="section-label reveal">// Skills</p>
+    <h2 class="section-title reveal">What I work with.</h2>
+    <div class="skills-grid">
+      <div class="skill-item reveal"><span class="skill-icon">🌐</span> HTML5</div>
+      <div class="skill-item reveal"><span class="skill-icon">🎨</span> CSS3</div>
+      <div class="skill-item reveal"><span class="skill-icon">⚡</span> JavaScript</div>
+      <div class="skill-item reveal"><span class="skill-icon">⚛️</span> React</div>
+      <div class="skill-item reveal"><span class="skill-icon">🔀</span> Git & GitHub</div>
+      <div class="skill-item reveal"><span class="skill-icon">📱</span> Responsive Design</div>
+      <div class="skill-item reveal"><span class="skill-icon">🔗</span> REST APIs</div>
+      <div class="skill-item reveal"><span class="skill-icon">💻</span> VS Code</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="section-label reveal">// Projects</p>
+    <h2 class="section-title reveal">Things I've built.</h2>
+    <div class="projects-grid">
+      <a href="https://github.com/sahimsaami/My-Coursework-Planner" target="_blank" class="project-card reveal">
+        <p class="project-num">01 —</p>
+        <h3 class="project-name">Coursework Planner</h3>
+        <p class="project-desc">A personal planner app to track and organize coursework, assignments, and deadlines. Built during MigraCode bootcamp.</p>
+        <div class="project-tags"><span class="tag tag-accent">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      </a>
+      <div class="project-card reveal" style="opacity:0.5; cursor:default;">
+        <p class="project-num">02 —</p>
+        <h3 class="project-name">Weather App</h3>
+        <p class="project-desc">Real-time weather from OpenWeather API. Search any city and see temperature, humidity, and forecast. <em style="color:var(--accent)">Coming soon.</em></p>
+        <div class="project-tags"><span class="tag">React</span><span class="tag">API</span><span class="tag">CSS</span></div>
+      </div>
+      <div class="project-card reveal" style="opacity:0.5; cursor:default;">
+        <p class="project-num">03 —</p>
+        <h3 class="project-name">Task Manager</h3>
+        <p class="project-desc">Full-featured todo app with filters, priorities, and localStorage persistence. <em style="color:var(--accent)">Coming soon.</em></p>
+        <div class="project-tags"><span class="tag">React</span><span class="tag">Hooks</span><span class="tag">localStorage</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="section-label reveal">// Contact</p>
+    <h2 class="section-title reveal">Let's work<br>together.</h2>
+    <p class="contact-sub reveal">Open to junior web developer roles in Canada · Remote-friendly</p>
+    <div class="contact-links reveal">
+      <a href="mailto:sahimsaami6@gmail.com" class="btn btn-primary">Send an Email →</a>
+      <a href="https://github.com/sahimsaami" target="_blank" class="btn btn-outline">GitHub</a>
+      <a href="https://linkedin.com/in/sahimsaami" target="_blank" class="btn btn-outline">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Sahim Saami</span>
+    <span>Built with HTML · CSS · JS</span>
+    <span>Barcelona 🇪🇸 → Canada 🇨🇦</span>
+  </footer>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animCursor() {
+      cursor.style.left = mx - 6 + 'px'; cursor.style.top = my - 6 + 'px';
+      rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+      ring.style.left = rx - 18 + 'px'; ring.style.top = ry - 18 + 'px';
+      requestAnimationFrame(animCursor);
+    }
+    animCursor();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; ring.style.transform = 'scale(1.5)'; });
+      el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)'; });
+    });
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

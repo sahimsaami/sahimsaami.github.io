@@ -1,624 +1,252 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>M. Sahim Saami — Developer & Lawyer</title>
-  <meta name="description" content="Junior web developer and lawyer from Afghanistan, based in Barcelona. Open to remote opportunities in every country."/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100d16">
+  <meta name="description" content="Portfolio of Sahim Saami in Martorell, Barcelona. Education in law, international relations and web development, with work experience in operations, food safety and community education.">
+  <title>Sahim Saami — Law, International Relations &amp; Web Development</title>
+  <link rel="canonical" href="https://sahimsaami.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sahimsaami.github.io/">
+  <meta property="og:title" content="Sahim Saami — Portfolio">
+  <meta property="og:description" content="Selected web projects and a background in law, international relations and web development.">
+  <meta property="og:image" content="https://sahimsaami.github.io/assets/coding-international-relations.jpg">
+  <meta property="og:image:width" content="1120">
+  <meta property="og:image:height" content="1120">
+  <meta property="og:image:alt" content="A laptop displaying source code beside an open world atlas and a research notebook.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=IBM+Plex+Mono:wght@300;400&family=Bebas+Neue&display=swap" rel="stylesheet">
-  <style>
-    /* ── RESET ─────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    /* ── VARIABLES ─────────────────────────────────── */
-    :root {
-      --bg:     #000000;
-      --bg2:    #111;
-      --sur:    #161616;
-      --b1:     #2a2a2a;
-      --b2:     #3d3d3d;
-      --w:      #f0f0eb;
-      --w2:     #b0b0a8;
-      --w3:     #606060;
-      --w4:     #303030;
-      --gold:   #c9a84c;
-      --fd: 'Playfair Display', Georgia, 'Times New Roman', serif;
-      --ft: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
-      --fm: 'IBM Plex Mono', 'Courier New', monospace;
-    }
-
-    /* ── BASE ──────────────────────────────────────── */
-    body {
-      background: var(--bg);
-      color: var(--w);
-      font-family: var(--fm);
-      overflow-x: hidden;
-      cursor: none;
-    }
-    ::selection { background: var(--w); color: #000; }
-    ::-webkit-scrollbar { width: 3px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--b2); }
-
-    /* ── CURSOR ────────────────────────────────────── */
-    .cur-dot {
-      position: fixed; width: 5px; height: 5px;
-      background: var(--w); border-radius: 50%;
-      pointer-events: none; z-index: 9999;
-      transform: translate(-50%,-50%);
-      transition: background .2s;
-    }
-    .cur-ring {
-      position: fixed; width: 28px; height: 28px;
-      border: 1px solid var(--b2); border-radius: 50%;
-      pointer-events: none; z-index: 9998;
-      transform: translate(-50%,-50%);
-      transition: width .3s, height .3s, border-color .3s;
-    }
-    .cur-dot.hov  { background: var(--gold); }
-    .cur-ring.hov { width: 42px; height: 42px; border-color: var(--gold); }
-
-    /* ── GRID BG ───────────────────────────────────── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image:
-        linear-gradient(var(--sur) 1px, transparent 1px),
-        linear-gradient(90deg, var(--sur) 1px, transparent 1px);
-      background-size: 60px 60px;
-      opacity: .55;
-      pointer-events: none; z-index: 0;
-    }
-
-    /* ── NAV ───────────────────────────────────────── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; height: 68px;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 52px; z-index: 100;
-      border-bottom: 1px solid transparent;
-      transition: background .4s, border-color .4s;
-    }
-    nav.sc { background: rgba(12,12,12,.96); backdrop-filter: blur(20px); border-color: var(--b1); }
-
-    .nl { text-decoration: none; display: flex; flex-direction: column; gap: 2px; }
-    .nl-name { font-family: var(--ft); font-size: 20px; letter-spacing: .15em; color: var(--w); line-height: 1; }
-    .nl-sub  { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--w3); }
-
-    .nav-links { display: flex; list-style: none; gap: 36px; }
-    .nav-links a {
-      font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
-      color: var(--w3); text-decoration: none; transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--w); }
-
-    .nbadge {
-      font-size: 10px; letter-spacing: .1em; color: var(--w3);
-      border: 1px solid var(--b2); padding: 6px 14px;
-      display: flex; align-items: center; gap: 8px; transition: all .2s;
-    }
-    .nbadge:hover { border-color: var(--w3); color: var(--w); }
-    .pdot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pa 2.5s infinite; }
-    @keyframes pa { 0%,100%{opacity:1} 50%{opacity:.3} }
-
-    /* ── HERO ──────────────────────────────────────── */
-    #hero {
-      position: relative; min-height: 100vh;
-      display: grid; grid-template-rows: 1fr auto;
-      padding: 140px 52px 60px; z-index: 2; overflow: hidden;
-    }
-    .hc { display: flex; flex-direction: column; justify-content: center; }
-
-    .hmeta {
-      display: flex; align-items: center; gap: 16px; margin-bottom: 36px;
-      opacity: 0; animation: rise .7s ease forwards .3s;
-    }
-    .hmeta-sep { width: 32px; height: 1px; background: var(--b2); }
-    .hmeta-tag { font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: var(--w3); }
-
-    .hname {
-      font-family: var(--fd); font-size: clamp(56px,9vw,130px);
-      font-weight: 900; line-height: .92; letter-spacing: -.02em;
-      margin-bottom: 28px; opacity: 0; animation: rise .9s ease forwards .5s;
-    }
-    .hname .given  { color: var(--w); display: block; }
-    .hname .family {
-      color: transparent; -webkit-text-stroke: 1.5px var(--b2);
-      display: block; font-style: italic; transition: -webkit-text-stroke-color .4s;
-    }
-    .hname:hover .family { -webkit-text-stroke-color: var(--w2); }
-
-    .hdual {
-      display: flex; align-items: center; gap: 16px; margin-bottom: 40px;
-      opacity: 0; animation: rise .9s ease forwards .7s;
-    }
-    .hd-item { font-family: var(--fd); font-style: italic; font-size: clamp(15px,2vw,22px); color: var(--w2); }
-    .hd-item.gld { color: var(--gold); }
-    .hd-sep { font-size: 22px; color: var(--b2); font-family: var(--fd); }
-
-    .hdesc {
-      max-width: 500px; font-size: 13px; line-height: 1.9;
-      color: var(--w3); margin-bottom: 52px;
-      opacity: 0; animation: rise .9s ease forwards .9s;
-    }
-    .hdesc strong { color: var(--w2); font-weight: 400; }
-
-    .hcta {
-      display: flex; gap: 14px; flex-wrap: wrap;
-      opacity: 0; animation: rise .9s ease forwards 1.1s;
-    }
-
-    /* aside stats */
-    .haside {
-      position: absolute; right: 52px; top: 50%; transform: translateY(-50%);
-      display: flex; flex-direction: column;
-      border: 1px solid var(--b1);
-      opacity: 0; animation: rise .9s ease forwards 1.3s;
-    }
-    .as-s { padding: 24px 28px; border-bottom: 1px solid var(--b1); display: flex; flex-direction: column; gap: 4px; min-width: 130px; }
-    .as-s:last-child { border-bottom: none; }
-    .as-n { font-family: var(--ft); font-size: 38px; color: var(--w); letter-spacing: .05em; line-height: 1; }
-    .as-l { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--w3); }
-
-    /* bottom strip */
-    .hbot {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      padding-top: 40px; border-top: 1px solid var(--b1);
-      opacity: 0; animation: rise .7s ease forwards 1.5s;
-    }
-    .hb-loc { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--w3); }
-    .hb-sc  { display: flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--w4); }
-    .sc-arr { width: 16px; height: 16px; border-right: 1px solid var(--w4); border-bottom: 1px solid var(--w4); transform: rotate(45deg); animation: bob 2s infinite; }
-    @keyframes bob { 0%,100%{transform:rotate(45deg) translate(0,0)} 50%{transform:rotate(45deg) translate(3px,3px)} }
-
-    /* ── BUTTONS ───────────────────────────────────── */
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 12px 26px; font-family: var(--fm);
-      font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
-      text-decoration: none; border: none; transition: all .25s;
-    }
-    .btn-s { background: var(--w); color: #000; }
-    .btn-s:hover { background: var(--w2); transform: translateY(-2px); }
-    .btn-o { background: transparent; color: var(--w3); border: 1px solid var(--b2); }
-    .btn-o:hover { color: var(--w); border-color: var(--w3); }
-
-    /* ── LAYOUT ────────────────────────────────────── */
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 52px; }
-    .sec  { position: relative; z-index: 2; padding: 96px 0; border-top: 1px solid var(--b1); }
-
-    .sec-head {
-      display: grid; grid-template-columns: 80px 1fr;
-      gap: 32px; align-items: baseline; margin-bottom: 64px;
-    }
-    .sec-num  { font-family: var(--ft); font-size: 72px; color: var(--b1); line-height: 1; letter-spacing: .05em; }
-    .sec-ts   { display: flex; flex-direction: column; gap: 6px; }
-    .sec-lbl  { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--w3); }
-    .sec-ttl  { font-family: var(--fd); font-size: clamp(32px,4vw,52px); font-weight: 700; color: var(--w); line-height: 1.05; letter-spacing: -.01em; }
-
-    /* ── IDENTITY ──────────────────────────────────── */
-    .dual { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--b1); }
-    .idc  { background: var(--bg); padding: 48px 44px; position: relative; overflow: hidden; transition: background .3s; }
-    .idc:hover { background: var(--sur); }
-    .idc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
-    .idc-lbl { font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: var(--w3); }
-    .idc-ico { font-size: 24px; color: var(--b2); }
-    .idc.law .idc-ico { color: var(--gold); }
-    .idc-ttl { font-family: var(--fd); font-size: 40px; font-weight: 700; margin-bottom: 24px; line-height: 1.05; }
-    .idc.law  .idc-ttl { color: var(--gold); }
-    .idc.code .idc-ttl { color: var(--w); }
-    .idc-txt { font-size: 13px; line-height: 1.9; color: var(--w3); }
-    .idc-txt strong { color: var(--w2); font-weight: 400; }
-    .idc::after {
-      content: attr(data-c); position: absolute; bottom: 16px; right: 20px;
-      font-family: var(--ft); font-size: 88px; color: var(--sur); line-height: 1;
-      pointer-events: none; transition: color .3s;
-    }
-    .idc:hover::after { color: var(--b1); }
-
-    /* ── LANGUAGES ─────────────────────────────────── */
-    .lang-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--b1); }
-    .lb { background: var(--bg); padding: 36px 28px; display: flex; flex-direction: column; transition: background .25s; position: relative; overflow: hidden; }
-    .lb:hover { background: var(--sur); }
-    .lb-flag { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--w4); margin-bottom: 20px; }
-    .lb-en   { font-family: var(--ft); font-size: 30px; letter-spacing: .08em; color: var(--w); line-height: 1; margin-bottom: 8px; }
-    .lb-nat  { font-family: var(--fd); font-style: italic; font-size: 22px; color: var(--w3); margin-bottom: 24px; }
-    .lb-lvl  { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--w4); margin-bottom: 10px; }
-    .lb-bar  { height: 1px; background: var(--b2); position: relative; overflow: hidden; }
-    .lb-fill { position: absolute; top: 0; left: 0; bottom: 0; background: var(--w3); transition: width 1.2s cubic-bezier(.4,0,.2,1); }
-    .lb::before {
-      content: attr(data-bg); position: absolute; bottom: -8px; right: 12px;
-      font-family: var(--fd); font-style: italic; font-size: 80px;
-      color: var(--sur); line-height: 1; pointer-events: none;
-    }
-
-    /* ── SKILLS ────────────────────────────────────── */
-    .sk-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(165px,1fr)); gap: 1px; background: var(--b1); }
-    .sk-tile {
-      background: var(--bg); padding: 22px 22px;
-      font-size: 12px; letter-spacing: .05em;
-      color: var(--w3); display: flex; align-items: center; gap: 12px;
-      transition: all .2s; position: relative;
-    }
-    .sk-tile::before {
-      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-      height: 1px; background: var(--w);
-      transform: scaleX(0); transform-origin: left; transition: transform .3s;
-    }
-    .sk-tile:hover { background: var(--sur); color: var(--w); }
-    .sk-tile:hover::before { transform: scaleX(1); }
-    .sk-n { font-family: var(--ft); font-size: 20px; color: var(--b2); letter-spacing: .05em; flex-shrink: 0; width: 30px; transition: color .2s; }
-    .sk-tile:hover .sk-n { color: var(--w3); }
-
-    /* ── PROJECTS ──────────────────────────────────── */
-    .proj-list { display: flex; flex-direction: column; gap: 1px; background: var(--b1); }
-    .proj {
-      background: var(--bg); padding: 44px;
-      display: grid; grid-template-columns: 110px 1fr 32px;
-      gap: 36px; align-items: start;
-      text-decoration: none; color: inherit; transition: background .25s;
-    }
-    .proj:hover { background: var(--sur); }
-    .proj.coming { opacity: .35; cursor: default; }
-    .proj-num { font-family: var(--ft); font-size: 60px; color: var(--b1); line-height: 1; transition: color .3s; }
-    .proj:hover .proj-num { color: var(--b2); }
-    .proj-ttl { font-family: var(--fd); font-size: 28px; font-weight: 700; color: var(--w); margin-bottom: 12px; line-height: 1.1; }
-    .proj-desc { font-size: 13px; line-height: 1.8; color: var(--w3); max-width: 520px; margin-bottom: 20px; }
-    .ptags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .ptag { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border: 1px solid var(--b2); color: var(--w3); transition: all .2s; }
-    .ptag.hi { border-color: var(--w3); color: var(--w2); }
-    .proj-arr { font-size: 20px; color: var(--b2); transition: all .3s; padding-top: 8px; }
-    .proj:hover .proj-arr { color: var(--w); transform: translate(4px,-4px); }
-    .proj.coming .proj-arr { display: none; }
-    .cbadge { display: inline-block; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 3px 10px; margin-bottom: 12px; opacity: .7; }
-
-    /* ── CONTACT ───────────────────────────────────── */
-    #contact { border-top: 1px solid var(--b1); }
-    .cw { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--b1); }
-    .cl { background: var(--bg); padding: 80px 52px; }
-    .cbig { font-family: var(--fd); font-size: clamp(52px,7vw,96px); font-weight: 900; line-height: .9; letter-spacing: -.02em; }
-    .cbig .l1 { color: var(--w); display: block; }
-    .cbig .l2 { color: var(--w); font-style: italic; display: block; }
-    .cbig .l3 { color: transparent; -webkit-text-stroke: 1px var(--b2); display: block; }
-    .csub { margin-top: 32px; font-size: 13px; line-height: 1.8; color: var(--w3); max-width: 380px; }
-    .cr  { background: var(--bg); padding: 80px 52px; display: flex; flex-direction: column; justify-content: center; }
-    .ci  { display: flex; flex-direction: column; gap: 4px; padding: 20px 0; border-bottom: 1px solid var(--b1); text-decoration: none; color: inherit; transition: padding-left .25s; }
-    .ci:first-child { border-top: 1px solid var(--b1); }
-    .ci:hover { padding-left: 14px; }
-    .ci-lbl { font-size: 9px; letter-spacing: .25em; text-transform: uppercase; color: var(--w4); }
-    .ci-val { font-size: 14px; color: var(--w); transition: color .2s; }
-    .ci:hover .ci-val { color: var(--w2); }
-    .cbtns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
-
-    /* ── FOOTER ────────────────────────────────────── */
-    footer {
-      position: relative; z-index: 2; padding: 24px 52px;
-      border-top: 1px solid var(--b1);
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 10px; letter-spacing: .1em; color: var(--w4);
-      background: var(--bg2);
-    }
-    .flogo { font-family: var(--ft); font-size: 14px; color: var(--w3); letter-spacing: .2em; }
-
-    /* ── REVEAL ────────────────────────────────────── */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
-
-    /* ── ANIMATIONS ────────────────────────────────── */
-    @keyframes rise { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
-
-    /* ── RESPONSIVE ────────────────────────────────── */
-    @media(max-width:1024px){
-      nav{padding:0 24px} .nav-links{display:none} .haside{display:none}
-      #hero{padding:120px 24px 52px} .wrap{padding:0 24px}
-      .dual{grid-template-columns:1fr} .lang-row{grid-template-columns:1fr 1fr}
-      .cw{grid-template-columns:1fr} .cl,.cr{padding:52px 24px}
-      footer{flex-direction:column;gap:10px;padding:20px;text-align:center}
-    }
-    @media(max-width:600px){
-      .proj{grid-template-columns:1fr;gap:16px} .proj-num{font-size:40px}
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="navigation.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="shell site-header">
+    <a class="brand" href="#hero">
+      <span class="monogram" aria-hidden="true">SS</span>
+      <span>Sahim Saami</span>
+    </a>
+    <a class="header-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+  </header>
 
-<!-- CURSOR -->
-<div class="cur-dot" id="cd"></div>
-<div class="cur-ring" id="cr"></div>
+  <nav class="topic-dock" aria-label="Main navigation">
+    <ul class="dock-links">
+      <li><a href="#hero"><span class="dock-icon icon-home" aria-hidden="true"></span>Home</a></li>
+      <li><a href="#projects"><span class="dock-icon icon-projects" aria-hidden="true"></span>Projects</a></li>
+      <li><a href="#identity"><span class="dock-icon icon-about" aria-hidden="true"></span>About</a></li>
+      <li><a href="#skills"><span class="dock-icon icon-skills" aria-hidden="true"></span>Skills</a></li>
+      <li>
+        <a href="#languages" aria-label="Languages">
+          <span class="dock-icon icon-languages" aria-hidden="true"></span>
+          <span class="dock-label-full">Languages</span>
+          <span class="dock-label-short" aria-hidden="true">Lang.</span>
+        </a>
+      </li>
+      <li><a href="#contact"><span class="dock-icon icon-contact" aria-hidden="true"></span>Contact</a></li>
+    </ul>
+  </nav>
 
-<!-- ═══ NAV ═══ -->
-<nav id="nav">
-  <a href="#hero" class="nl">
-    <span class="nl-name">MSS.</span>
-    <span class="nl-sub">Developer &amp; Lawyer</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#identity">About</a></li>
-    <li><a href="#languages">Languages</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nbadge"><span class="pdot"></span>Open to work</div>
-</nav>
-
-<!-- ═══ HERO ═══ -->
-<section id="hero">
-  <div class="hc">
-    <div class="hmeta">
-      <span class="hmeta-sep"></span>
-      <span class="hmeta-tag">Barcelona, Spain &nbsp;·&nbsp; Afghan Origin &nbsp;·&nbsp; Available Worldwide</span>
-    </div>
-    <h1 class="hname">
-      <span class="given">M. Sahim</span>
-      <span class="family">Saami</span>
-    </h1>
-    <div class="hdual">
-      <span class="hd-item gld">Lawyer</span>
-      <span class="hd-sep">&amp;</span>
-      <span class="hd-item">Web Developer</span>
-    </div>
-    <p class="hdesc">
-      Junior web developer trained at <strong>MigraCode Barcelona</strong>, with
-      a background in <strong>Law &amp; International Relations</strong>. I build
-      clean, functional web experiences. Fluent in <strong>4 languages</strong>.
-      Open to remote roles in every country.
-    </p>
-    <div class="hcta">
-      <a href="#projects" class="btn btn-s">View Projects →</a>
-      <a href="#contact"  class="btn btn-o">Get in Touch</a>
-      <a href="https://github.com/sahimsaami" target="_blank" rel="noopener" class="btn btn-o">GitHub ↗</a>
-    </div>
-  </div>
-
-  <div class="haside">
-    <div class="as-s"><span class="as-n">4</span><span class="as-l">Languages</span></div>
-    <div class="as-s"><span class="as-n">22+</span><span class="as-l">Repos</span></div>
-    <div class="as-s"><span class="as-n">2×</span><span class="as-l">Fields</span></div>
-  </div>
-
-  <div class="hbot">
-    <span class="hb-loc">Afghanistan 🇦🇫 · Spain 🇪🇸 </span>
-    <div class="hb-sc"><span>Scroll</span><span class="sc-arr"></span></div>
-  </div>
-</section>
-
-<!-- ═══ IDENTITY ═══ -->
-<div class="wrap">
-  <div class="sec" id="identity">
-    <div class="sec-head">
-      <span class="sec-num">01</span>
-      <div class="sec-ts">
-        <span class="sec-lbl">About me</span>
-        <h2 class="sec-ttl">Two worlds,<br><em>one mind.</em></h2>
-      </div>
-    </div>
-    <div class="dual reveal">
-      <div class="idc law" data-c="LAW">
-        <div class="idc-top"><span class="idc-lbl">Background</span><span class="idc-ico">⚖</span></div>
-        <h3 class="idc-ttl">The Lawyer</h3>
-        <p class="idc-txt">
-          Trained in <strong>Law and International Relations</strong>, I bring
-          analytical depth and structured thinking to every project. I understand
-          contracts, human rights, and complex systems — which makes me a better
-          communicator and a more thoughtful developer.
-          <br><br>
-          Originally from <strong>Afghanistan</strong>, shaped by displacement and
-          perseverance. That experience taught me to adapt, solve problems, and
-          never stop moving forward.
-        </p>
-      </div>
-      <div class="idc code" data-c="DEV">
-        <div class="idc-top"><span class="idc-lbl">Technical</span><span class="idc-ico">&lt;/&gt;</span></div>
-        <h3 class="idc-ttl">The Developer</h3>
-        <p class="idc-txt">
-          Trained at <strong>MigraCode Barcelona</strong> — a coding bootcamp
-          for migrants and refugees — I learned to build with HTML, CSS,
-          JavaScript, and React. I write clean code, collaborate with Git, and
-          bring a lawyer's attention to detail.
-          <br><br>
-          With <strong>22+ repositories</strong> on GitHub and a determination
-          to keep growing, I'm ready for my first professional role in tech.
-        </p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ LANGUAGES ═══ -->
-<div class="wrap">
-  <div class="sec" id="languages">
-    <div class="sec-head">
-      <span class="sec-num">02</span>
-      <div class="sec-ts">
-        <span class="sec-lbl">Multilingual</span>
-        <h2 class="sec-ttl">I speak<br><em>your language.</em></h2>
-      </div>
-    </div>
-    <div class="lang-row">
-      <div class="lb reveal d1" data-bg="فا">
-        <span class="lb-flag">Native · Afghanistan / Iran</span>
-        <span class="lb-en">Farsi</span>
-        <span class="lb-nat">فارسی</span>
-        <span class="lb-lvl">Native speaker</span>
-        <div class="lb-bar"><div class="lb-fill" style="width:100%"></div></div>
-      </div>
-      <div class="lb reveal d2" data-bg="پښ">
-        <span class="lb-flag">Native · Afghanistan</span>
-        <span class="lb-en">Pashto</span>
-        <span class="lb-nat">پښتو</span>
-        <span class="lb-lvl">Native speaker</span>
-        <div class="lb-bar"><div class="lb-fill" style="width:100%"></div></div>
-      </div>
-      <div class="lb reveal d3" data-bg="En">
-        <span class="lb-flag">Professional</span>
-        <span class="lb-en">English</span>
-        <span class="lb-nat">English</span>
-        <span class="lb-lvl">Professional fluency</span>
-        <div class="lb-bar"><div class="lb-fill" style="width:90%"></div></div>
-      </div>
-      <div class="lb reveal d4" data-bg="Es">
-        <span class="lb-flag">Conversational · Spain</span>
-        <span class="lb-en">Spanish</span>
-        <span class="lb-nat">Español</span>
-        <span class="lb-lvl">Conversational</span>
-        <div class="lb-bar"><div class="lb-fill" style="width:70%"></div></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ SKILLS ═══ -->
-<div class="wrap">
-  <div class="sec" id="skills">
-    <div class="sec-head">
-      <span class="sec-num">03</span>
-      <div class="sec-ts">
-        <span class="sec-lbl">Tech stack</span>
-        <h2 class="sec-ttl">What I<br><em>build with.</em></h2>
-      </div>
-    </div>
-    <div class="sk-grid">
-      <div class="sk-tile reveal d1"><span class="sk-n">01</span>HTML5</div>
-      <div class="sk-tile reveal d2"><span class="sk-n">02</span>CSS3</div>
-      <div class="sk-tile reveal d3"><span class="sk-n">03</span>JavaScript</div>
-      <div class="sk-tile reveal d4"><span class="sk-n">04</span>React</div>
-      <div class="sk-tile reveal d1"><span class="sk-n">05</span>Git &amp; GitHub</div>
-      <div class="sk-tile reveal d2"><span class="sk-n">06</span>Responsive Design</div>
-      <div class="sk-tile reveal d3"><span class="sk-n">07</span>REST APIs</div>
-      <div class="sk-tile reveal d4"><span class="sk-n">08</span>VS Code</div>
-      <div class="sk-tile reveal d1"><span class="sk-n">09</span>Legal Research</div>
-      <div class="sk-tile reveal d2"><span class="sk-n">10</span>Int. Relations</div>
-      <div class="sk-tile reveal d3"><span class="sk-n">11</span>4 Languages</div>
-      <div class="sk-tile reveal d4"><span class="sk-n">12</span>Cross-cultural</div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ PROJECTS ═══ -->
-<div class="wrap">
-  <div class="sec" id="projects">
-    <div class="sec-head">
-      <span class="sec-num">04</span>
-      <div class="sec-ts">
-        <span class="sec-lbl">Portfolio</span>
-        <h2 class="sec-ttl">Things I've<br><em>shipped.</em></h2>
-      </div>
-    </div>
-    <div class="proj-list">
-      <a href="https://github.com/sahimsaami/My-Coursework-Planner" target="_blank" rel="noopener" class="proj reveal">
-        <span class="proj-num">01</span>
-        <div>
-          <h3 class="proj-ttl">Coursework Planner</h3>
-          <p class="proj-desc">A personal productivity tool to track and organize coursework, assignments, and deadlines. Built during MigraCode bootcamp as a real-world JavaScript project.</p>
-          <div class="ptags"><span class="ptag hi">JavaScript</span><span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag">DOM</span></div>
+  <main class="shell" id="main" tabindex="-1">
+    <section class="hero" id="hero" aria-labelledby="hero-title" data-topic>
+      <div class="hero-content">
+        <div class="hero-profile">
+          <img class="hero-portrait" src="assets/sahim-saami.jpg" width="202" height="200" alt="">
+          <p>Martorell, Barcelona, Spain</p>
         </div>
-        <span class="proj-arr">↗</span>
-      </a>
-      <div class="proj coming reveal">
-        <span class="proj-num">02</span>
-        <div>
-          <div class="cbadge">In progress</div>
-          <h3 class="proj-ttl">Weather App</h3>
-          <p class="proj-desc">Real-time weather from OpenWeather API. Search any city and see temperature, humidity, and a 5-day forecast. Built with React, mobile-first.</p>
-          <div class="ptags"><span class="ptag">React</span><span class="ptag">API</span><span class="ptag">CSS</span></div>
+        <h1 id="hero-title">Sahim <em>Saami</em></h1>
+        <p class="hero-role">Law <span aria-hidden="true">·</span> International Relations <span aria-hidden="true">·</span> Web Development</p>
+        <p class="hero-description">I studied law at Herat University, international relations at UAB, and web development at MigraCode Barcelona. My work has ranged from community education and food safety to warehouse operations.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#projects">View projects <span aria-hidden="true">↗</span></a>
+          <a class="button button-glass" href="https://github.com/sahimsaami">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <span class="proj-arr">↗</span>
       </div>
-      <div class="proj coming reveal">
-        <span class="proj-num">03</span>
-        <div>
-          <div class="cbadge">In progress</div>
-          <h3 class="proj-ttl">Task Manager</h3>
-          <p class="proj-desc">Full-featured task management with filters, priority tags, and localStorage persistence. Demonstrates React hooks, state management, and clean component architecture.</p>
-          <div class="ptags"><span class="ptag">React</span><span class="ptag">Hooks</span><span class="ptag">localStorage</span></div>
+      <div class="hero-art">
+        <img src="assets/coding-international-relations.jpg" width="1120" height="1120" fetchpriority="high" alt="A laptop displaying source code beside an open world atlas and a research notebook.">
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title" data-topic>
+      <div class="section-heading">
+        <h2 id="projects-title">Selected projects</h2>
+        <a class="text-link" href="https://github.com/sahimsaami?tab=repositories">All repositories <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="project-grid">
+        <a class="project project-featured glass" id="guesswho" href="https://guesswhomigracode.netlify.app/" aria-labelledby="guesswho-title" aria-describedby="guesswho-description">
+          <div class="project-body">
+            <ul class="tags" aria-label="Project details"><li>Capstone</li><li>Team project</li><li>React</li></ul>
+            <h3 id="guesswho-title">GuessWho</h3>
+            <p id="guesswho-description">
+              GuessWho is a full-stack social guessing game my team built and presented at MigraCode Barcelona.
+              I worked on the React frontend, including the dashboard, game naming, host setup, the game room, and the gameplay screen.
+              I also worked on room-code creation and joining games by code, added and fixed QR-code functionality, and fixed issues in the sign-up flow.
+            </p>
+            <span class="project-link">Play the demo <span aria-hidden="true">↗</span></span>
+          </div>
+          <div class="project-art art-guess" aria-hidden="true">
+            <div class="guess-tiles"><span></span><span>?</span><span></span></div>
+          </div>
+        </a>
+        <a class="project glass" href="https://github.com/sahimsaami/Project-Chat-App" aria-labelledby="chat-title" aria-describedby="chat-description">
+          <div class="project-art art-chat" aria-hidden="true">
+            <div class="chat-bubbles"><span></span><span></span><span></span></div>
+          </div>
+          <div class="project-body">
+            <h3 id="chat-title">Chat App</h3>
+            <p id="chat-description">A JavaScript chat application with separate frontend and backend code in one repository.</p>
+            <span class="project-link">View code <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="project glass" href="https://github.com/sahimsaami/Bookmarks" aria-labelledby="bookmarks-title" aria-describedby="bookmarks-description">
+          <div class="project-art art-bookmarks" aria-hidden="true">
+            <div class="bookmark-stack"><span></span><span></span><span></span></div>
+          </div>
+          <div class="project-body">
+            <h3 id="bookmarks-title">Shared Bookmarks</h3>
+            <p id="bookmarks-description">A fork of a learning project for saving and browsing bookmarks by user, with data stored in the browser.</p>
+            <span class="project-link">View code <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+        <a class="project glass" href="https://github.com/sahimsaami/Project-TV-Show-partener1" aria-labelledby="tv-title" aria-describedby="tv-description">
+          <div class="project-art art-tv" aria-hidden="true">
+            <div class="tv-screen"><span></span></div>
+          </div>
+          <div class="project-body">
+            <h3 id="tv-title">TV Show Project</h3>
+            <p id="tv-description">A fork of a JavaScript coursework project for displaying television episode data from TVmaze.</p>
+            <span class="project-link">View code <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="identity" aria-labelledby="identity-title" data-topic>
+      <div class="section-heading"><h2 id="identity-title">Education &amp; experience</h2></div>
+      <h3 class="subsection-title">Education</h3>
+      <div class="experience-grid">
+        <article class="experience glass">
+          <p class="institution">Universitat Autònoma de Barcelona</p>
+          <h4>International Relations, Security and Development</h4>
+          <p>Barcelona, Spain</p>
+        </article>
+        <article class="experience glass">
+          <p class="institution">MigraCode Barcelona</p>
+          <h4>Web Development — Software and Applications Development</h4>
+          <p>Barcelona, Spain <span aria-hidden="true">·</span> <a class="inline-link" href="#guesswho">GuessWho capstone</a></p>
+        </article>
+        <article class="experience glass">
+          <p class="institution">Herat University</p>
+          <h4>Bachelor of Jurisprudence and Law</h4>
+          <p>Herat, Afghanistan</p>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Work experience</h3>
+      <div class="experience-grid work-grid">
+        <article class="experience glass">
+          <p class="institution">Traycco Publicidad</p>
+          <h4>Warehouse Operator</h4>
+          <p class="experience-detail">Load, unload and pack materials safely, coordinate team operations, and help with office administration and documentation to meet daily targets.</p>
+          <p>Barcelona, Spain <span aria-hidden="true">·</span> <time datetime="2025-03">Mar 2025</time> – Present</p>
+        </article>
+        <article class="experience glass">
+          <p class="institution">Flour and Bread Product Barakat Hariwa</p>
+          <h4>Food Safety Officer</h4>
+          <p class="experience-detail">Implemented and maintained the food safety management system. Prepared ISO 9001, ISO 22000 and FSSC 22000 documentation, conducted internal audits and management reviews, trained staff in food safety and hygiene, and reported progress to the CEO.</p>
+          <p>Herat, Afghanistan <span aria-hidden="true">·</span> <time datetime="2021-02">Feb 2021</time> – <time datetime="2022-06">Jun 2022</time></p>
+        </article>
+        <article class="experience glass">
+          <p class="institution">Jahan Sabz (Green World) Organization</p>
+          <h4>Human Rights &amp; Women’s Rights Educator</h4>
+          <p class="experience-detail">Taught human rights and women’s legal rights in local communities, and trained participants to prevent and respond to violence against women.</p>
+          <p>Herat, Afghanistan <span aria-hidden="true">·</span> <time datetime="2018-08">Aug 2018</time> – <time datetime="2019-08">Aug 2019</time></p>
+        </article>
+        <article class="experience glass">
+          <p class="institution">Department of Population Registration and IOM</p>
+          <h4>ID Card Distribution Worker</h4>
+          <p class="experience-detail">Distributed national ID cards across Karukh District, maintained official record books, and submitted daily, weekly and monthly reports.</p>
+          <p>Herat, Afghanistan <span aria-hidden="true">·</span> <time datetime="2018-03">Mar 2018</time> – <time datetime="2018-08">Aug 2018</time></p>
+        </article>
+        <article class="experience glass">
+          <p class="institution">Finance Management Office</p>
+          <h4>Treasurer Officer</h4>
+          <p class="experience-detail">Coordinated financial work with the manager, safeguarded tax funds, deposited them at the bank, and reported regularly to senior management.</p>
+          <p>Herat, Afghanistan <span aria-hidden="true">·</span> <time datetime="2015-06">Jun 2015</time> – <time datetime="2016-05">May 2016</time></p>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Additional training</h3>
+      <ul class="training-list glass">
+        <li><div><h4>Responsive Web Design (HTML/CSS)</h4><p>freeCodeCamp</p></div><p><time datetime="2024-07">Jul</time> – <time datetime="2024-10">Oct 2024</time></p></li>
+        <li><div><h4 lang="es">Competencias Digitales y Habilidades en el Contexto Sociolaboral</h4><p><span lang="ca">Escola d’Informació i Disseny</span> (ESPAI) <span aria-hidden="true">·</span> 150 hours</p></div><p><time datetime="2023">2023</time></p></li>
+        <li><div><h4>ISO and FSSC International Standards</h4><p>Green World Educational and Cultural Council</p></div><p><time datetime="2022-01">Jan</time> – <time datetime="2022-02">Feb 2022</time></p></li>
+        <li><div><h4>ICDL Programs, Networking and Designing</h4><p>Nanonet Educational Institute</p></div><p><time datetime="2016">2016</time> – <time datetime="2017">2017</time></p></li>
+      </ul>
+    </section>
+
+    <div class="profile-grid">
+      <section class="profile-panel glass" id="skills" aria-labelledby="skills-title" data-topic>
+        <h2 id="skills-title">Skills</h2>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>Web development</h3>
+            <ul class="skills"><li>Web design and development</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python basics</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Research &amp; operations</h3>
+            <ul class="skills"><li>Microsoft Office</li><li>Report writing</li><li>Research and analysis</li><li>ISO and food safety management</li><li>Strategic planning</li><li>Critical thinking</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Collaboration</h3>
+            <ul class="skills"><li>Time management</li><li>Teamwork and collaborative leadership</li><li>Adaptability</li><li>Listening and communication</li></ul>
+          </div>
         </div>
-        <span class="proj-arr">↗</span>
-      </div>
+      </section>
+      <section class="profile-panel glass" id="languages" aria-labelledby="languages-title" data-topic>
+        <h2 id="languages-title">Languages</h2>
+        <dl class="language-list">
+          <div>
+            <dt>Persian / Dari</dt>
+            <dd>Native</dd>
+          </div>
+          <div>
+            <dt>English</dt>
+            <dd>Upper Intermediate</dd>
+          </div>
+          <div>
+            <dt>Spanish</dt>
+            <dd>Advanced</dd>
+          </div>
+          <div>
+            <dt>Catalan</dt>
+            <dd>Intermediate comprehension</dd>
+          </div>
+        </dl>
+      </section>
     </div>
-  </div>
-</div>
 
-<!-- ═══ CONTACT ═══ -->
-<section id="contact">
-  <div class="cw">
-    <div class="cl reveal">
-      <h2 class="cbig">
-        <span class="l1">Let's</span>
-        <span class="l2">build</span>
-        <span class="l3">together.</span>
-      </h2>
-      <p class="csub">Junior web developer open to remote roles in every country. A lawyer who codes — or a developer who argues. Either way, I ship.</p>
-    </div>
-    <div class="cr reveal">
-      <a href="mailto:sahimsaam@gmail.com" class="ci">
-        <span class="ci-lbl">Email</span>
-        <span class="ci-val">sahimsaam@gmail.com</span>
-      </a>
-      <a href="https://github.com/sahimsaami" target="_blank" rel="noopener" class="ci">
-        <span class="ci-lbl">GitHub</span>
-        <span class="ci-val">github.com/sahimsaami</span>
-      </a>
-      <a href="https://linkedin.com/in/sahim-saami-94658129a" target="_blank" rel="noopener" class="ci">
-        <span class="ci-lbl">LinkedIn</span>
-        <span class="ci-val">linkedin.com/in/sahim-saami</span>
-      </a>
-      <div class="ci" style="cursor:default">
-        <span class="ci-lbl">Location</span>
-        <span class="ci-val">Barcelona 🇪🇸</span>
+    <section class="contact glass" id="contact" aria-labelledby="contact-title" data-topic>
+      <div>
+        <h2 id="contact-title">Let’s work <span>together.</span></h2>
+        <p>Based in Martorell, Barcelona, Spain.</p>
+        <a class="button button-primary" href="mailto:sahimsaam@gmail.com">Send me an email <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="cbtns">
-        <a href="mailto:sahimsaam@gmail.com" class="btn btn-s">Send Email →</a>
-        <a href="https://linkedin.com/in/sahim-saami-94658129a" target="_blank" rel="noopener" class="btn btn-o">LinkedIn ↗</a>
-      </div>
-      <div class="cbtns" style="cursor:default">
-        <a href="tel:+34696957640" class="btn btn-s">Phone -> </a> 
-      </div>
-    </div>
-  </div>
-</section>
+      <address class="contact-links">
+        <a href="mailto:sahimsaam@gmail.com"><span><small>Email</small>sahimsaam@gmail.com</span><span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/sahim-saami"><span><small>LinkedIn</small>Sahim Saami</span><span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/sahimsaami"><span><small>GitHub</small>sahimsaami</span><span aria-hidden="true">↗</span></a>
+        <a href="tel:+34646457640"><span><small>Phone</small>+34 646 457 640</span><span aria-hidden="true">↗</span></a>
+      </address>
+    </section>
+  </main>
 
-<!-- ═══ FOOTER ═══ -->
-<footer>
-  <span class="flogo">MSS.</span>
-  <span>© 2026 M. Sahim Saami &nbsp;·&nbsp; Lawyer &amp; Developer</span>
-  <span>Afghanistan 🇦🇫 → Spain 🇪🇸</span>
-</footer>
-
-<script>
-  /* Cursor */
-  const cd=document.getElementById('cd'), cr=document.getElementById('cr');
-  let mx=innerWidth/2, my=innerHeight/2, rx=mx, ry=my;
-  document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cd.style.left=mx+'px'; cd.style.top=my+'px'; });
-  (function a(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; cr.style.left=rx+'px'; cr.style.top=ry+'px'; requestAnimationFrame(a); })();
-  document.querySelectorAll('a,.proj:not(.coming)').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{ cd.classList.add('hov'); cr.classList.add('hov'); });
-    el.addEventListener('mouseleave',()=>{ cd.classList.remove('hov'); cr.classList.remove('hov'); });
-  });
-
-  /* Navbar */
-  const nav=document.getElementById('nav');
-  window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>60),{passive:true});
-
-  /* Reveal */
-  const obs=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
-  },{threshold:.1});
-  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-
-  /* Language bars */
-  const bobs=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.querySelectorAll('.lb-fill').forEach(b=>{ const w=b.style.width; b.style.width='0'; setTimeout(()=>b.style.width=w,200); });
-        bobs.unobserve(e.target);
-      }
-    });
-  },{threshold:.3});
-  document.querySelectorAll('.lang-row').forEach(el=>bobs.observe(el));
-</script>
+  <footer class="shell footer">
+    <p>© 2026 Sahim Saami</p>
+    <a class="text-link" href="#hero">Back to home <span aria-hidden="true">↑</span></a>
+  </footer>
 </body>
 </html>

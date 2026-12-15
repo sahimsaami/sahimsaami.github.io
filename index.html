@@ -21,7 +21,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workspace.css">
   <script src="navigation.js" defer></script>
+  <script src="workspace.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -60,9 +62,8 @@
         <h1 id="hero-title">Sahim <em>Saami</em></h1>
         <p class="hero-role">Law <span aria-hidden="true">·</span> International Relations <span aria-hidden="true">·</span> Web Development</p>
         <p class="hero-description">
-          I hold a master’s degree in International Relations, Security and Development from Universitat Autònoma de Barcelona.
-          I completed the Web Development bootcamp at MigraCode Barcelona, where I helped build and present GuessWho.
-          My background also includes law and food safety management.
+          I hold a master’s degree in International Relations, Security and Development from Universitat Autònoma de Barcelona, with a focus on the European Union and research in political security.
+          At MigraCode Barcelona, I trained in web development and relational databases. My background also includes law and food safety management.
         </p>
         <div class="actions">
           <a class="button button-primary" href="#projects">View projects <span aria-hidden="true">↗</span></a>
@@ -71,13 +72,26 @@
       </div>
       <div class="hero-art">
         <img src="assets/coding-international-relations.jpg" width="1120" height="1120" fetchpriority="high" alt="A laptop displaying source code beside an open world atlas and a research notebook.">
+        <div class="scene-controls" hidden aria-label="Explore the workspace">
+          <button type="button" class="scene-hotspot hotspot-laptop" data-object="laptop" aria-haspopup="dialog"><span class="scene-hand" aria-hidden="true"></span> Code</button>
+          <button type="button" class="scene-hotspot hotspot-atlas" data-object="atlas" aria-haspopup="dialog"><span class="scene-hand" aria-hidden="true"></span> Atlas</button>
+          <button type="button" class="scene-hotspot hotspot-notebook" data-object="notebook" aria-haspopup="dialog"><span class="scene-hand" aria-hidden="true"></span> Notebook</button>
+        </div>
+        <div class="scene-preview" hidden aria-hidden="true">
+          <div class="scene-preview-panel" data-peek="laptop" hidden><pre><code></code></pre></div>
+          <div class="scene-preview-panel atlas-preview" data-peek="atlas" hidden>
+            <img src="assets/europe-spain.png" width="1080" height="720" loading="lazy" alt="">
+            <p>Europe · Spain</p>
+          </div>
+          <div class="scene-preview-panel" data-peek="notebook" hidden><strong></strong><p></p></div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-title" data-topic>
       <div class="section-heading">
         <h2 id="projects-title">Selected projects</h2>
-        <a class="text-link" href="https://github.com/sahimsaami?tab=repositories">All repositories <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/sahimsaami?tab=repositories">29 GitHub repositories, mostly learning projects <span aria-hidden="true">↗</span></a>
       </div>
       <div class="project-grid">
         <a class="project project-featured glass" id="guesswho" href="https://guesswhomigracode.netlify.app/" aria-labelledby="guesswho-title" aria-describedby="guesswho-description">
@@ -137,13 +151,15 @@
       <div class="experience-grid">
         <article class="experience glass">
           <p class="institution">Universitat Autònoma de Barcelona</p>
-          <h4>International Relations, Security and Development</h4>
+          <h4>Master’s in International Relations, Security and Development</h4>
+          <p class="experience-detail">Focused on the European Union and conducted research in political security.</p>
           <p>Barcelona, Spain</p>
         </article>
         <article class="experience glass">
           <p class="institution">MigraCode Barcelona</p>
           <h4>Web Development — Software and Applications Development</h4>
-          <p>Barcelona, Spain <span aria-hidden="true">·</span> <a class="inline-link" href="#guesswho">GuessWho capstone</a></p>
+          <p class="experience-detail">Studied HTML, CSS, JavaScript, React, Python, SQL, and PostgreSQL.</p>
+          <p>Barcelona, Spain</p>
         </article>
         <article class="experience glass">
           <p class="institution">Herat University</p>
@@ -201,7 +217,7 @@
         <div class="skill-groups">
           <div class="skill-group">
             <h3>Web development</h3>
-            <ul class="skills"><li>Web design and development</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python basics</li></ul>
+            <ul class="skills"><li>Web design and development</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Python basics</li><li>SQL</li><li>PostgreSQL</li></ul>
           </div>
           <div class="skill-group">
             <h3>Research &amp; operations</h3>
@@ -250,6 +266,80 @@
       </address>
     </section>
   </main>
+
+  <dialog class="scene-dialog" id="workspace-viewer" aria-labelledby="workspace-title">
+    <header class="scene-header">
+      <h2 id="workspace-title">Workspace</h2>
+      <form method="dialog"><button class="scene-button" type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    </header>
+
+    <section class="scene-panel" data-view="laptop" aria-label="Code viewer" hidden>
+      <div class="scene-toolbar" role="group" aria-label="Code text size">
+        <button class="scene-button" type="button" data-code-step="-1" aria-label="Decrease code text size">A−</button>
+        <button class="scene-button" type="button" data-code-step="1" aria-label="Increase code text size">A+</button>
+        <button class="scene-button" type="button" data-code-complete hidden>Show all</button>
+        <span class="scene-file">sahim.js</span>
+      </div>
+      <pre class="code-window" tabindex="0" aria-label="JavaScript introduction for Sahim Saami"><code><span class="code-keyword">function</span> <span class="code-name">sahim</span>() {
+  <span class="code-keyword">return</span> {
+    name: "Sahim Saami",
+    basedIn: "Martorell, Barcelona",
+    education: {
+      degree: "Master’s in International Relations, Security and Development",
+      university: "Universitat Autònoma de Barcelona",
+      focus: "European Union",
+      research: "Political security",
+      webDevelopment: "MigraCode Barcelona",
+    },
+    skills: [
+      "HTML", "CSS", "JavaScript", "React",
+      "Python", "SQL", "PostgreSQL",
+    ],
+  };
+}</code></pre>
+    </section>
+
+    <section class="scene-panel" data-view="atlas" aria-label="Interactive atlas" hidden>
+      <p class="scene-description" id="atlas-help">Drag the atlas, use the arrow keys, or tap the controls.</p>
+      <div class="atlas-window" tabindex="0" role="group" aria-label="Map of Europe focused on Spain" aria-describedby="atlas-help">
+        <div class="atlas-layer" aria-hidden="true">
+          <img src="assets/europe-spain.png" width="1080" height="720" loading="lazy" alt="">
+          <span class="atlas-marker">Spain</span>
+        </div>
+      </div>
+      <div class="scene-toolbar atlas-controls" role="group" aria-label="Atlas movement and zoom">
+        <button class="scene-button" type="button" data-map-pan="-1,0" aria-label="Move atlas left">←</button>
+        <button class="scene-button" type="button" data-map-pan="0,-1" aria-label="Move atlas up">↑</button>
+        <button class="scene-button" type="button" data-map-pan="0,1" aria-label="Move atlas down">↓</button>
+        <button class="scene-button" type="button" data-map-pan="1,0" aria-label="Move atlas right">→</button>
+        <button class="scene-button" type="button" data-map-zoom="-1" aria-label="Zoom out">−</button>
+        <button class="scene-button" type="button" data-map-zoom="1" aria-label="Zoom in">+</button>
+        <button class="scene-button" type="button" data-map-reset>Reset</button>
+      </div>
+    </section>
+
+    <section class="scene-panel" data-view="notebook" aria-label="Notebook pages" hidden>
+      <div class="notebook">
+        <article class="notebook-page">
+          <h3>Web development</h3>
+          <p>At MigraCode Barcelona, I learned to build responsive pages with HTML and CSS, add interactivity with JavaScript and React, and work with Python, SQL, and PostgreSQL.</p>
+        </article>
+        <article class="notebook-page" hidden>
+          <h3>International relations</h3>
+          <p>During my master’s in International Relations, Security and Development at UAB, I focused on the European Union and researched political security.</p>
+        </article>
+        <article class="notebook-page" hidden>
+          <h3>Law</h3>
+          <p>I studied jurisprudence and law at Herat University and later taught human rights and women’s legal rights in local communities.</p>
+        </article>
+      </div>
+      <div class="scene-toolbar notebook-controls">
+        <button class="scene-button" type="button" data-page-step="-1">← Previous</button>
+        <span class="notebook-count" role="status">Page 1 of 3</span>
+        <button class="scene-button" type="button" data-page-step="1">Next →</button>
+      </div>
+    </section>
+  </dialog>
 
   <footer class="shell footer">
     <p>© 2026 Sahim Saami</p>

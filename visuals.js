@@ -38,7 +38,7 @@
     const preferences = window.gsap.matchMedia();
     preferences.add('(prefers-reduced-motion: no-preference)', () => {
       const blocks = document.querySelectorAll(
-        '.projects-section .section-heading, .service-copy, .experience-section .section-heading, .research-layout > div:first-child, .contact-content'
+        '.projects-section .section-heading, .service-copy, .experience-section .section-heading, .research-layout, .contact-content'
       );
 
       for (const block of blocks) {

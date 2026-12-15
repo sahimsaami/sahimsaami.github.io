@@ -315,7 +315,7 @@ p { text-wrap: pretty; }
   font-size: 0.9rem;
   font-weight: 700;
 }
-.text-link:hover span, .project:hover .project-link span, .contact-links a:hover > span:last-child {
+.text-link:hover span, a.project:hover .project-link span, a.project-link:hover span, .contact-links a:hover > span:last-child {
   transform: translate(2px, -2px);
 }
 .inline-link { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
@@ -348,6 +348,9 @@ p { text-wrap: pretty; }
 .project-featured p { max-width: 29rem; }
 .project-link { display: inline-flex; gap: 0.55rem; margin-top: auto; color: var(--accent); font-weight: 700; }
 .project-featured .project-link { margin-top: 0; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: auto; }
+.project-actions a { min-height: 44px; align-items: center; margin-top: 0; }
+.project-actions a:hover { color: var(--accent-bright); text-decoration: underline; text-underline-offset: 0.2em; }
 .tags, .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tags { margin-bottom: 1.15rem; }
 .tags li, .skills li {
@@ -618,6 +621,6 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .button, .project, .project-link span, .text-link span, .contact-links a > span:last-child { transition: none; }
   .button:hover, .project:hover, .project:focus-visible,
-  .text-link:hover span, .project:hover .project-link span,
+  .text-link:hover span, a.project:hover .project-link span, a.project-link:hover span,
   .contact-links a:hover > span:last-child { transform: none; }
 }
